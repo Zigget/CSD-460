@@ -54,7 +54,8 @@ public class RegisterServlet extends HttpServlet {
                 || confirmPassword == null || confirmPassword.trim().isEmpty()) {
 
             response.sendRedirect(
-                    "register.jsp?error=emptyfields");
+                    request.getContextPath()
+                            + "/auth/register.jsp?error=emptyfields");
 
             return;
         }
@@ -63,7 +64,8 @@ public class RegisterServlet extends HttpServlet {
         if (!password.equals(confirmPassword)) {
 
             response.sendRedirect(
-                    "register.jsp?error=passwordmismatch");
+                    request.getContextPath()
+                            + "/auth/register.jsp?error=passwordmismatch");
 
             return;
         }
@@ -72,7 +74,8 @@ public class RegisterServlet extends HttpServlet {
         if (password.length() < 8) {
 
             response.sendRedirect(
-                    "register.jsp?error=weakpassword");
+                    request.getContextPath()
+                            + "/auth/register.jsp?error=weakpassword");
 
             return;
         }
@@ -81,7 +84,8 @@ public class RegisterServlet extends HttpServlet {
         if (userDAO.emailExists(email)) {
 
             response.sendRedirect(
-                    "register.jsp?error=emailExists");
+                    request.getContextPath()
+                            + "/auth/register.jsp?error=emailExists");
 
             return;
         }
@@ -107,13 +111,15 @@ public class RegisterServlet extends HttpServlet {
 
             // Registration successful
             response.sendRedirect(
-                    "login.jsp?registration=success");
+                    request.getContextPath()
+                            + "/auth/login.jsp?registration=success");
 
         } else {
 
             // Registration failed
             response.sendRedirect(
-                    "register.jsp?error=registrionfailed");
+                    request.getContextPath()
+                            + "/auth/register.jsp?error=registrionfailed");
         }
     }
 }

@@ -49,7 +49,7 @@ public class ReservationServlet extends HttpServlet {
                 errorMessage);
 
         request.getRequestDispatcher(
-                "/Reservation.jsp")
+                "/reservations/Reservation.jsp")
                 .forward(
                         request,
                         response);
@@ -70,7 +70,7 @@ public class ReservationServlet extends HttpServlet {
 
                 response.sendRedirect(
                         request.getContextPath()
-                                + "/login.jsp");
+                                + "/auth/login.jsp");
 
                 return;
             }
@@ -83,7 +83,7 @@ public class ReservationServlet extends HttpServlet {
 
                 response.sendRedirect(
                         request.getContextPath()
-                                + "/login.jsp");
+                                + "/auth/login.jsp");
 
                 return;
             }
@@ -177,7 +177,7 @@ public class ReservationServlet extends HttpServlet {
 
             response.sendRedirect(
                     request.getContextPath()
-                            + "/ReservationSummary.jsp");
+                            + "/reservations/ReservationSummary.jsp");
 
         } catch (Exception e) {
 

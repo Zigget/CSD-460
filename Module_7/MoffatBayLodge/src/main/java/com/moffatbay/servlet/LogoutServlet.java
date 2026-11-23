@@ -41,6 +41,7 @@ public class LogoutServlet extends HttpServlet {
 
         // Redirect to login page
         response.sendRedirect(
-                "login.jsp?logout=success");
+                request.getContextPath()
+                        + "/auth/login.jsp?logout=success");
     }
 }

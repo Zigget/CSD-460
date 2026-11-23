@@ -97,7 +97,7 @@ public class RoomDetailsServlet extends HttpServlet {
                     room);
 
             request.getRequestDispatcher(
-                    "/RoomDetails.jsp")
+                    "/rooms/RoomDetails.jsp")
                     .forward(
                             request,
                             response);

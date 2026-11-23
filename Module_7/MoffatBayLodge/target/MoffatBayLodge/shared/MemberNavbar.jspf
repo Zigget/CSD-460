@@ -1,0 +1,44 @@
+<!--Default Member Navbar--->
+<header class="navbar">
+
+    <div class="logo">
+        <ul>
+            <li>
+                <img src="images/logo.jpg"
+                     alt="Moffat Bay Lodge"
+                     width="70"
+                     height="70">
+            </li>
+            <li>
+                <h2>Moffat Bay Lodge</h2>
+                <p>Welcome to the Bay</p>
+            </li>
+        </ul>
+    </div>
+
+    <nav>
+        <ul>
+            <li>
+                <a href="${pageContext.request.contextPath}/dashboard.jsp">Home</a>
+            </li>
+            <li>
+                <a href="${pageContext.request.contextPath}/MyReservationsServlet">My Reservations</a>
+            </li>
+            <li>
+                <a href="${pageContext.request.contextPath}/RoomsServlet">Book a Room</a>
+            </li>
+            <li>
+                <a href="${pageContext.request.contextPath}/rooms/SearchRooms.jsp">Search Rooms</a>
+            </li>
+            <li>
+                <a href="${pageContext.request.contextPath}/dashboard.jsp#services">Adventure Packages</a>
+            </li>
+            <li>
+                <a href="${pageContext.request.contextPath}/about.jsp">About Us</a>
+            </li>
+            <li>
+                <a href="${pageContext.request.contextPath}/LogoutServlet">Logout</a>
+            </li>
+        </ul>
+    </nav>
+</header>

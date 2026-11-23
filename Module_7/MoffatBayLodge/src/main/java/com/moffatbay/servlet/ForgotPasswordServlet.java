@@ -31,7 +31,8 @@ public class ForgotPasswordServlet extends HttpServlet {
         if (email == null || email.trim().isEmpty()) {
 
             response.sendRedirect(
-                    "forgotPassword.jsp?error=emptyemail");
+                    request.getContextPath()
+                            + "/auth/forgotPassword.jsp?error=emptyemail");
             return;
         }
 
@@ -41,7 +42,8 @@ public class ForgotPasswordServlet extends HttpServlet {
         if (user == null) {
 
             response.sendRedirect(
-                    "forgotPassword.jsp?error=notfound");
+                    request.getContextPath()
+                            + "/auth/forgotPassword.jsp?error=notfound");
             return;
         }
 
@@ -57,7 +59,8 @@ public class ForgotPasswordServlet extends HttpServlet {
         if (!saved) {
 
             response.sendRedirect(
-                    "forgotPassword.jsp?error=failed");
+                    request.getContextPath()
+                            + "/auth/forgotPassword.jsp?error=failed");
             return;
         }
 
@@ -71,7 +74,8 @@ public class ForgotPasswordServlet extends HttpServlet {
          */
 
         response.sendRedirect(
-                "resetPassword.jsp?token="
+                request.getContextPath()
+                        + "/auth/resetPassword.jsp?token="
                         + resetToken);
     }
 }

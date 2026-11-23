@@ -82,7 +82,7 @@ public class ReservationPageServlet extends HttpServlet {
                     room);
 
             request.getRequestDispatcher(
-                    "/Reservation.jsp")
+                    "/reservations/Reservation.jsp")
                     .forward(
                             request,
                             response);

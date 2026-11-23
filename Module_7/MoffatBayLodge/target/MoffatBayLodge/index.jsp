@@ -10,43 +10,7 @@
 </head>
 
 <body>
-
-<header class="navbar">
-    <div class="logo">
-        <ul>
-            <li>
-                <img src="images/logo.jpg" alt="Moffat Bay Lodge" width="70" height="70">
-            </li>
-            <li>
-                <h2>Moffat Bay Lodge</h2>
-                <p>Welcome to the Bay</p>
-            </li>
-        </ul>
-    </div>
-    
-    <nav>
-        <ul>
-            <li>
-                <a href="index.jsp">Home</a>
-            </li>
-            <li>
-                <a href="#rooms">Rooms</a>
-            </li>
-            <li>
-                <a href="#services">Attractions</a>
-            </li>
-            <li>
-                <a href="#about">About Us</a>
-            </li>
-            <li>
-                <a href="login.jsp">Login</a>
-            </li>
-            <li>
-                <a href="register.jsp">Register</a>
-            </li>
-        </ul>
-    </nav>
-</header>
+<%@ include file="/shared/GuestNavbar.jspf" %>
 
 <!-- Hero Section -->
 <section class="hero-section">
@@ -59,10 +23,10 @@
                 and unforgettable adventures.
             </p>
             <div class="hero-buttons">
-                <a href="login.jsp" class="btn-primary">
+                <a href="${pageContext.request.contextPath}/auth/login.jsp" class="btn-primary">
                     Member Login
                 </a>
-                <a href="register.jsp" class="btn-secondary">
+                <a href="${pageContext.request.contextPath}/auth/register.jsp" class="btn-secondary">
                     Create Account
                 </a>
             </div>
@@ -154,12 +118,6 @@
     </ul>
 </section>
 
-<!-- Footer -->
-<footer class="footer">
-    <p>
-        © 2026 Moffat Bay Lodge | All Rights Reserved
-    </p>
-</footer>
-
+<jsp:include page="/shared/Footer.jspf" />
 </body>
 </html>

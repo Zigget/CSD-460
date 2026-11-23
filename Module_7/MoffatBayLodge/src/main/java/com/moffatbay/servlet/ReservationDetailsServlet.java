@@ -39,7 +39,7 @@ public class ReservationDetailsServlet extends HttpServlet {
 
             response.sendRedirect(
                     request.getContextPath()
-                            + "/login.jsp");
+                            + "/auth/login.jsp");
             return;
         }
 
@@ -106,7 +106,7 @@ public class ReservationDetailsServlet extends HttpServlet {
                     reservation);
 
             request.getRequestDispatcher(
-                    "/reservation/ReservationDetails.jsp")
+                    "/reservations/ReservationDetails.jsp")
                     .forward(
                             request,
                             response);

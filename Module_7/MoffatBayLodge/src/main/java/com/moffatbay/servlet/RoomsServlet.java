@@ -52,7 +52,7 @@ public class RoomsServlet extends HttpServlet {
             }
 
             request.getRequestDispatcher(
-                    "/Rooms.jsp")
+                    "/rooms/Rooms.jsp")
                     .forward(
                             request,
                             response);

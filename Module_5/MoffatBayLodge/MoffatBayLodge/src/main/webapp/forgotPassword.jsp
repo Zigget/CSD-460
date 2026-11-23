@@ -163,7 +163,7 @@ String success = request.getParameter("success");
 
         <div class="guest-section">
 
-            <a href="guest.jsp"
+            <a href="index.jsp"
                class="btn-guest">
 
                 Continue as Guest

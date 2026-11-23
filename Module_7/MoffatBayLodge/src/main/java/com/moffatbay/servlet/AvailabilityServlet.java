@@ -1,5 +1,9 @@
 package com.moffatbay.servlet;
 
+import java.io.IOException;
+import java.time.LocalDate;
+import java.util.List;
+
 import com.moffatbay.bean.Room;
 import com.moffatbay.dao.RoomDAO;
 
@@ -8,10 +12,6 @@ import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
-
-import java.io.IOException;
-import java.time.LocalDate;
-import java.util.List;
 
 @WebServlet("/AvailabilityServlet")
 public class AvailabilityServlet extends HttpServlet {
@@ -33,7 +33,7 @@ public class AvailabilityServlet extends HttpServlet {
 
         response.sendRedirect(
                 request.getContextPath()
-                        + "/SearchRooms.jsp");
+                        + "/rooms/SearchRooms.jsp");
     }
 
     @Override
@@ -78,7 +78,7 @@ public class AvailabilityServlet extends HttpServlet {
                         "Check-in date cannot be in the past.");
 
                 request.getRequestDispatcher(
-                        "/SearchRooms.jsp")
+                        "/rooms/SearchRooms.jsp")
                         .forward(
                                 request,
                                 response);
@@ -93,7 +93,7 @@ public class AvailabilityServlet extends HttpServlet {
                         "Check-out date must be after check-in date.");
 
                 request.getRequestDispatcher(
-                        "/SearchRooms.jsp")
+                        "/rooms/SearchRooms.jsp")
                         .forward(
                                 request,
                                 response);
@@ -136,7 +136,7 @@ public class AvailabilityServlet extends HttpServlet {
                     rooms.size());
 
             request.getRequestDispatcher(
-                    "/AvailableRooms.jsp")
+                    "/rooms/AvailableRooms.jsp")
                     .forward(
                             request,
                             response);
@@ -150,7 +150,7 @@ public class AvailabilityServlet extends HttpServlet {
                     "Unable to search for available rooms.");
 
             request.getRequestDispatcher(
-                    "/SearchRooms.jsp")
+                    "/rooms/SearchRooms.jsp")
                     .forward(
                             request,
                             response);

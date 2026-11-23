@@ -2,112 +2,23 @@
 <%@ page import="com.moffatbay.bean.UserBean" %>
 
 <%
-UserBean user =
-        (UserBean) session.getAttribute(
-                "loggedInUser");
-
+UserBean user = (UserBean) session.getAttribute("loggedInUser");
 if (user == null) {
-
-    response.sendRedirect("login.jsp");
+    response.sendRedirect(request.getContextPath() + "/auth/login.jsp");
     return;
 }
 %>
 
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-
     <meta charset="UTF-8">
-
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
-
     <title>Moffat Bay Lodge | Guest Dashboard</title>
-
-    <link rel="stylesheet"
-          href="css/style.css">
-
+    <link rel="stylesheet" href="css/style.css">
 </head>
 
 <body>
-
-<header class="navbar">
-
-    <div class="logo">
-
-        <ul>
-
-            <li>
-
-                <img src="images/logo.jpg"
-                     alt="Moffat Bay Lodge"
-                     width="70"
-                     height="70">
-
-            </li>
-
-            <li>
-
-                <h2>Moffat Bay Lodge</h2>
-
-                <p>Welcome to the Bay</p>
-
-            </li>
-
-        </ul>
-
-    </div>
-
-    <nav>
-
-        <ul>
-
-            <li>
-
-                <a href="MyReservationsServlet">
-                    My Reservations
-                </a>
-
-            </li>
-
-            <li>
-
-                <a href="RoomsServlet">
-                    Book a Room
-                </a>
-
-            </li>
-
-            <li>
-
-                <a href="SearchRooms.jsp">
-                    Search Rooms
-                </a>
-
-            </li>
-
-            <li>
-
-                <a href="#services">
-                    Adventure Packages
-                </a>
-
-            </li>
-
-            <li>
-
-                <a href="LogoutServlet">
-                    Logout
-                </a>
-
-            </li>
-
-        </ul>
-
-    </nav>
-
-</header>
+<%@ include file="/shared/MemberNavbar.jspf" %>
 
 <section class="hero-section">
 
@@ -132,7 +43,7 @@ if (user == null) {
 
             <br>
 
-            <a href="RoomsServlet"
+            <a href="${pageContext.request.contextPath}/RoomsServlet"
                class="btn-primary">
 
                 Make a Reservation
@@ -193,7 +104,7 @@ if (user == null) {
 
             </p>
 
-            <a href="MyReservationsServlet"
+            <a href="${pageContext.request.contextPath}/MyReservationsServlet"
                class="btn-primary">
 
                 View Reservations
@@ -206,8 +117,7 @@ if (user == null) {
 
 </section>
 
-<section id="rooms"
-         class="content-section">
+<section id="rooms" class="content-section">
 
     <h2>Featured Accommodations</h2>
 
@@ -265,7 +175,7 @@ if (user == null) {
 
     <br>
 
-    <a href="RoomsServlet"
+    <a href="${pageContext.request.contextPath}/RoomsServlet"
        class="btn-primary">
 
         Browse Available Rooms
@@ -340,16 +250,6 @@ if (user == null) {
 
 </section>
 
-<footer class="footer">
-
-    <p>
-
-        © 2026 Moffat Bay Lodge |
-        All Rights Reserved
-
-    </p>
-
-</footer>
-
+<jsp:include page="/shared/Footer.jspf" />
 </body>
 </html>

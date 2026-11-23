@@ -31,7 +31,7 @@ public class SearchReservationServlet extends HttpServlet {
             throws ServletException, IOException {
 
         request.getRequestDispatcher(
-                "/reservation/SearchReservation.jsp")
+                "/reservations/MyReservations.jsp")
                 .forward(request, response);
     }
 
@@ -54,7 +54,7 @@ public class SearchReservationServlet extends HttpServlet {
                         "Please enter an email address.");
 
                 request.getRequestDispatcher(
-                        "/reservation/SearchReservation.jsp")
+                        "/reservations/MyReservations.jsp")
                         .forward(
                                 request,
                                 response);
@@ -75,7 +75,7 @@ public class SearchReservationServlet extends HttpServlet {
                     reservations);
 
             request.getRequestDispatcher(
-                    "SearchReservationResults.jsp")
+                    "/reservations/MyReservations.jsp")
                     .forward(
                             request,
                             response);
@@ -89,7 +89,7 @@ public class SearchReservationServlet extends HttpServlet {
                     "Unable to search reservations.");
 
             request.getRequestDispatcher(
-                    "SearchReservation.jsp")
+                    "/reservations/MyReservations.jsp")
                     .forward(
                             request,
                             response);

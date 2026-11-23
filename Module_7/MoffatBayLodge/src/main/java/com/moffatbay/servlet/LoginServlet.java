@@ -42,7 +42,8 @@ public class LoginServlet extends HttpServlet {
                 || password == null || password.trim().isEmpty()) {
 
             response.sendRedirect(
-                    "login.jsp?error=emptyfields");
+                    request.getContextPath()
+                            + "/auth/login.jsp?error=emptyfields");
 
             return;
         }
@@ -54,7 +55,8 @@ public class LoginServlet extends HttpServlet {
         if (user == null) {
 
             response.sendRedirect(
-                    "login.jsp?error=invalid");
+                    request.getContextPath()
+                            + "/auth/login.jsp?error=invalid");
 
             return;
         }
@@ -68,7 +70,8 @@ public class LoginServlet extends HttpServlet {
         if (!validPassword) {
 
             response.sendRedirect(
-                    "login.jsp?error=invalid");
+                    request.getContextPath()
+                            + "/auth/login.jsp?error=invalid");
 
             return;
         }
@@ -114,7 +117,6 @@ public class LoginServlet extends HttpServlet {
             }
         }
 
-        response.sendRedirect(
-                "dashboard.jsp");
+        response.sendRedirect(request.getContextPath() + "/dashboard.jsp");
     }
 }

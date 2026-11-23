@@ -38,7 +38,8 @@ public class ResetPasswordServlet extends HttpServlet {
         if (token == null || token.trim().isEmpty()) {
 
             response.sendRedirect(
-                    "forgotPassword.jsp?error=invalidtoken");
+                    request.getContextPath()
+                            + "/auth/forgotPassword.jsp?error=invalidtoken");
 
             return;
         }
@@ -49,7 +50,8 @@ public class ResetPasswordServlet extends HttpServlet {
                 || confirmPassword.trim().isEmpty()) {
 
             response.sendRedirect(
-                    "resetPassword.jsp?token="
+                    request.getContextPath()
+                            + "/auth/resetPassword.jsp?token="
                             + token
                             + "&error=empty");
 
@@ -60,7 +62,8 @@ public class ResetPasswordServlet extends HttpServlet {
         if (!password.equals(confirmPassword)) {
 
             response.sendRedirect(
-                    "resetPassword.jsp?token="
+                    request.getContextPath()
+                            + "/auth/resetPassword.jsp?token="
                             + token
                             + "&error=mismatch");
 
@@ -71,7 +74,8 @@ public class ResetPasswordServlet extends HttpServlet {
         if (password.length() < 8) {
 
             response.sendRedirect(
-                    "resetPassword.jsp?token="
+                    request.getContextPath()
+                            + "/auth/resetPassword.jsp?token="
                             + token
                             + "&error=weak");
 
@@ -85,7 +89,8 @@ public class ResetPasswordServlet extends HttpServlet {
         if (user == null) {
 
             response.sendRedirect(
-                    "forgotPassword.jsp?error=tokenexpired");
+                    request.getContextPath()
+                            + "/auth/forgotPassword.jsp?error=tokenexpired");
 
             return;
         }
@@ -103,12 +108,14 @@ public class ResetPasswordServlet extends HttpServlet {
         if (updated) {
 
             response.sendRedirect(
-                    "login.jsp?reset=success");
+                    request.getContextPath()
+                            + "/auth/login.jsp?reset=success");
 
         } else {
 
             response.sendRedirect(
-                    "resetPassword.jsp?token="
+                    request.getContextPath()
+                            + "/auth/resetPassword.jsp?token="
                             + token
                             + "&error=failed");
         }
