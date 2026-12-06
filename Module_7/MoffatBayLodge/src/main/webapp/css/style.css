@@ -1,0 +1,443 @@
+/* ======================
+   Global Styling
+====================== */
+:root {
+    --navy: #0b2a4a;   /* deep sea */
+    --ocean: #14558a;   /* open water */
+    --harbor: #3a86b8;   /* shallows */
+    --foam:  #e8f2f8;   /* sea foam / page background */
+    --sail: #fbfdfe;   /* sailcloth white */
+    --rope: #c9a86a;   /* rope & brass accent */
+    --ink: #12263a;   /* body text */
+ 
+    --font-display: "Fraunces", Georgia, "Times New Roman", serif;
+    --font-body:    "Karla", "Helvetica Neue", Arial, sans-serif;
+}
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Segoe UI", sans-serif;
+    background-color: var(--foam);
+    color: #333;
+    line-height: 1.6;
+    padding-top: 100px;
+}
+body-about {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #f4f8fb;
+    color: #243746;
+    line-height: 1.6;
+}
+
+/* ======================
+   Navigation
+====================== */
+.navbar {
+    background: var(--navy);
+    color: var(--rope);
+    backdrop-filter: blur(10px);
+    padding: 15px 50px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 1000;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.navbar ul {
+    display: flex;
+    gap: 20px;
+    list-style: none;
+}
+
+.navbar a {
+
+    color: white;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.navbar a:hover {
+    color: #76c893;
+}
+
+/* ======================
+   Hero Section
+====================== */
+
+.hero {
+    background: linear-gradient(135deg, #164e63, #38b2ac);
+    color: white;
+    text-align: center;
+    padding: 80px 20px;
+}
+
+.hero h2 {
+    font-size: 36px;
+    margin-bottom: 15px;
+}
+
+.hero p {
+    font-size: 18px;
+}
+
+.hero-section {
+
+    height: 100vh;
+    background:
+            linear-gradient(rgba(0,0,0,.50),rgba(0,0,0,.50)),
+            url("../images/main-image.jpg");
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.hero-content {
+
+    max-width: 800px;
+    color: white;
+    padding: 20px;
+}
+
+.hero-content h1 {
+    font-size: 4rem;
+    margin-bottom: 20px;
+}
+
+.hero-content p {
+    font-size: 1.3rem;
+    margin-bottom: 30px;
+}
+
+/* ======================
+   Content
+====================== */
+
+/* Main Content */
+.content {
+    max-width: 1000px;
+    margin: 40px auto;
+    padding: 40px;
+    background-color: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+}
+
+.content h2 {
+    color: #164e63;
+    margin-top: 30px;
+}
+
+.content h2:first-child {
+    margin-top: 0;
+}
+
+.content p {
+    font-size: 17px;
+    margin-bottom: 25px;
+}
+
+/* ======================
+   Buttons
+====================== */
+
+.hero-buttons {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.btn-primary,
+.btn-secondary,
+.btn-guest {
+    display: inline-block;
+    padding: 12px 25px;
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: .3s;
+    color: var(--sail)
+}
+
+.btn-primary {
+    background: #2d6a4f;
+    color: var(--sail);
+}
+
+.btn-primary:hover {
+    background: #1b4332;
+}
+
+.btn-secondary {
+    background: white;
+    color: #1b4332;
+}
+
+.btn-secondary:hover {
+    background: #ddd;
+}
+
+.btn-guest {
+    background: #40916c;
+    color: white;
+}
+
+.btn-guest:hover {
+    background: #2d6a4f;
+}
+
+/* ======================
+   Main Sections
+====================== */
+
+.content-section {
+    max-width: 1200px;
+    margin: auto;
+    padding: 80px 20px;
+    text-align: center;
+}
+
+.content-section h2 {
+    font-size: 2.5rem;
+    margin-bottom: 20px;
+    color: #1b4332;
+}
+
+.content-section p {
+    max-width: 800px;
+    margin: auto;
+}
+/* ======================
+   Room Cards
+====================== */
+@media(max-width:900px){
+
+    .room-card{
+        flex-direction:column;
+    }
+
+    .room-image{
+        width:100%;
+        height:250px;
+    }
+
+    .button-group{
+        display:flex;
+        flex-direction:column;
+        gap:10px;
+    }
+
+    .btn{
+        text-align:center;
+        margin-right:0;
+    }
+}
+
+.hero-card{
+    background:#003366;
+    color:white;
+    text-align:center;
+    padding:50px 20px;
+}
+
+.hero-card h1{
+    margin:0;
+    font-size:42px;
+}
+
+.container{
+    width:90%;
+    max-width:1200px;
+    margin:40px auto;
+}
+
+.room-card{
+    display:flex;
+    background:white;
+    margin-bottom:25px;
+    border-radius:10px;
+    overflow:hidden;
+    box-shadow:0 2px 10px rgba(0,0,0,.1);
+}
+
+.room-image{
+    width:350px;
+    height:250px;
+    object-fit:cover;
+}
+
+.room-details{
+    flex:1;
+    padding:20px;
+}
+
+.room-title{
+    color:#003366;
+    margin-top:0;
+}
+/* ======================
+   Service Cards
+====================== */
+
+.service-grid {
+    display: grid;
+    grid-template-columns:
+            repeat(auto-fit, minmax(250px,1fr));
+    gap: 30px;
+    margin-top: 30px;
+}
+
+.service-card {
+    background: white;
+    border-radius: 15px;
+    padding: 30px;
+    box-shadow:
+            0 4px 15px rgba(0,0,0,0.1);
+    transition: .3s;
+}
+
+.service-card:hover {
+    transform: translateY(-8px);
+}
+
+.service-card h3 {
+    color: #2d6a4f;
+    margin-bottom: 10px;
+}
+.service-card img {
+    padding-left: -30px;
+    width: 220px;
+    height: auto;
+    margin: 0 auto;
+}
+/* ======================
+   Features List
+====================== */
+
+.feature-list {
+    list-style: none;
+    margin-top: 20px;
+}
+
+.feature-list li {
+    margin: 12px 0;
+    font-size: 1.1rem;
+}
+
+/* ======================
+   Footer
+====================== */
+
+.footer {
+    background: #1b4332;
+    color: white;
+    text-align: center;
+    padding: 30px;
+}
+
+/* ======================
+   Login/Register Pages
+====================== */
+
+.login-page {
+    background:
+            linear-gradient(rgba(0,0,0,.40),rgba(0,0,0,.40)),
+            url("../images/main-image.jpg");
+    background-size: cover;
+    background-position: center;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.login-container {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
+
+.glass-card {
+    width: 450px;
+    padding: 40px;
+    background: var(--navy);
+    backdrop-filter: blur(15px);
+    border-radius: 20px;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+    color: var(--sail);
+}
+
+.glass-card a{
+    color: var(--rope);
+}
+
+/* ======================
+   Forms
+====================== */
+
+.form-group {
+    margin-bottom: 8px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 600;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+}
+
+.requirements ul{
+    padding: 18px;
+}
+
+.exit-register ul {
+    list-style: none;
+    color: var(--sail);
+}
+
+.exit-register li{
+    padding-top: 8px;
+}
+button {
+    border: none;
+    cursor: pointer;
+}
+
+/* ======================
+   Messages
+====================== */
+
+.error-message {
+    background: #fee2e2;
+    color: #991b1b;
+    padding: 10px;
+    border-radius: 8px;
+    margin-bottom: 15px;
+}
+
+.success-message {
+    background: #d1fae5;
+    color: #065f46;
+    padding: 10px;
+    border-radius: 8px;
+    margin-bottom: 15px;
+}
