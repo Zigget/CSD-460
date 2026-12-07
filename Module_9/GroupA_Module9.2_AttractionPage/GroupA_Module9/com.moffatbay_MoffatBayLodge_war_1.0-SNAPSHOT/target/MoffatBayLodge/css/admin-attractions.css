@@ -1,0 +1,31 @@
+body{
+font-family:Segoe UI;
+padding:30px;
+background:#f6f7fb;
+}
+
+table{
+
+width:100%;
+background:white;
+border-collapse:collapse;
+}
+
+th,td{
+
+padding:15px;
+border:1px solid #ddd;
+}
+
+form{
+
+margin-bottom:30px;
+}
+
+input,
+textarea{
+
+width:100%;
+padding:10px;
+margin-bottom:10px;
+}
