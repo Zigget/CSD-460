@@ -1,0 +1,840 @@
+/* =========================================
+   MOFFAT BAY LODGE
+   MAIN WEBSITE STYLESHEET
+   Peer Review Improvements
+========================================= */
+
+
+/* =========================================
+   1. GLOBAL COLORS AND TYPOGRAPHY
+========================================= */
+
+:root {
+    --navy: #0b2a4a;
+    --ocean: #14558a;
+    --harbor: #3a86b8;
+    --foam: #e8f2f8;
+    --sail: #fbfdfe;
+    --rope: #c9a86a;
+    --ink: #12263a;
+
+    --white: #ffffff;
+    --muted: #52677a;
+
+    --font-display: Georgia, "Times New Roman", serif;
+    --font-body: "Segoe UI", Arial, sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--font-body);
+    background-color: var(--foam);
+    color: var(--ink);
+    line-height: 1.7;
+}
+
+a {
+    text-decoration: none;
+}
+
+button,
+input,
+select {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible,
+input:focus-visible {
+    outline: 3px solid var(--rope);
+    outline-offset: 3px;
+}
+
+
+/* =========================================
+   2. NAVIGATION BAR
+========================================= */
+
+.navbar {
+    background-color: var(--navy);
+    color: var(--white);
+
+    width: 100%;
+    padding: 15px 35px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 25px;
+
+    position: relative;
+    z-index: 1000;
+
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* Logo */
+
+.logo ul {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    list-style: none;
+}
+
+.logo img {
+    width: 65px;
+    height: 65px;
+    object-fit: contain;
+    border-radius: 50%;
+}
+
+.logo h2 {
+    font-size: 1.3rem;
+    color: var(--white);
+    line-height: 1.3;
+}
+
+.logo p {
+    font-size: 0.85rem;
+    color: var(--rope);
+}
+
+/* Navigation Links */
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+
+    gap: 8px;
+    list-style: none;
+}
+
+.nav-links > li {
+    position: relative;
+}
+
+.navbar nav a {
+    display: block;
+
+    color: var(--white);
+    padding: 10px 12px;
+
+    font-size: 0.92rem;
+    font-weight: 600;
+
+    border-radius: 6px;
+
+    transition: background-color 0.3s ease,
+                color 0.3s ease;
+}
+
+.navbar nav a:hover {
+    background-color: rgba(255, 255, 255, 0.12);
+    color: var(--rope);
+}
+
+
+/* =========================================
+   3. ACCOUNT DROPDOWN
+========================================= */
+
+.account-dropdown {
+    position: relative;
+}
+
+.account-dropdown summary {
+    display: block;
+
+    color: var(--white);
+    padding: 10px 14px;
+
+    font-weight: 600;
+    font-size: 0.92rem;
+
+    border-radius: 6px;
+    cursor: pointer;
+
+    list-style: none;
+}
+
+.account-dropdown summary::-webkit-details-marker {
+    display: none;
+}
+
+.account-dropdown summary:hover {
+    background-color: rgba(255, 255, 255, 0.12);
+    color: var(--rope);
+}
+
+.account-dropdown[open] summary {
+    background-color: var(--ocean);
+}
+
+.dropdown-content {
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+
+    min-width: 220px;
+
+    padding: 8px;
+    margin: 0;
+
+    background-color: var(--white);
+
+    border-radius: 10px;
+
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.20);
+
+    list-style: none;
+    z-index: 2000;
+}
+
+.navbar .dropdown-content {
+    display: block;
+}
+
+.dropdown-content li {
+    display: block;
+}
+
+.navbar nav .dropdown-content a {
+    display: block;
+
+    color: var(--navy);
+
+    padding: 12px 15px;
+
+    border-radius: 6px;
+}
+
+.navbar nav .dropdown-content a:hover {
+    background-color: var(--foam);
+    color: var(--ocean);
+}
+
+
+/* =========================================
+   4. WELCOME BANNER
+========================================= */
+
+.welcome-banner {
+    background-color: var(--ocean);
+    color: var(--white);
+
+    text-align: center;
+    padding: 25px 20px;
+}
+
+.welcome-banner h2 {
+    font-size: 1.5rem;
+    margin-bottom: 8px;
+}
+
+.welcome-banner p {
+    font-size: 1rem;
+}
+
+
+/* =========================================
+   5. HERO SECTION
+========================================= */
+
+.hero-section {
+    min-height: 650px;
+
+    background:
+        linear-gradient(
+            rgba(5, 25, 45, 0.65),
+            rgba(5, 25, 45, 0.45)
+        ),
+        url("../images/main-image.jpg");
+
+    background-size: cover;
+    background-position: center;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    text-align: center;
+
+    padding: 100px 25px;
+}
+
+.hero-overlay {
+    width: 100%;
+}
+
+.hero-content {
+    max-width: 850px;
+    margin: 0 auto;
+
+    color: var(--white);
+}
+
+.hero-content h1 {
+    font-family: var(--font-display);
+
+    font-size: clamp(2.5rem, 5vw, 4.2rem);
+    font-weight: 700;
+
+    line-height: 1.2;
+
+    margin-bottom: 25px;
+
+    text-shadow: 0 3px 12px rgba(0, 0, 0, 0.35);
+}
+
+.hero-content p {
+    font-size: 1.2rem;
+    line-height: 1.8;
+
+    max-width: 700px;
+    margin: 0 auto 30px;
+}
+
+
+/* =========================================
+   6. BUTTONS
+========================================= */
+
+.hero-buttons {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+
+    gap: 15px;
+    margin-top: 25px;
+}
+
+.btn-primary,
+.btn-secondary,
+.btn-guest {
+    display: inline-block;
+
+    padding: 13px 25px;
+
+    border-radius: 8px;
+
+    font-size: 0.95rem;
+    font-weight: 700;
+
+    text-align: center;
+
+    transition: background-color 0.3s ease,
+                transform 0.3s ease;
+}
+
+/* Primary Booking Button */
+
+.btn-primary {
+    background-color: var(--rope);
+    color: var(--navy);
+}
+
+.btn-primary:hover {
+    background-color: #e2bb78;
+    color: var(--navy);
+    transform: translateY(-2px);
+}
+
+/* Secondary Button */
+
+.btn-secondary {
+    background-color: var(--white);
+    color: var(--navy);
+}
+
+.btn-secondary:hover {
+    background-color: var(--foam);
+    color: var(--navy);
+    transform: translateY(-2px);
+}
+
+/* Guest Button */
+
+.btn-guest {
+    background-color: var(--ocean);
+    color: var(--white);
+}
+
+.btn-guest:hover {
+    background-color: var(--navy);
+    color: var(--white);
+}
+
+
+/* =========================================
+   7. MAIN CONTENT SECTIONS
+========================================= */
+
+.content-section {
+    max-width: 1200px;
+
+    margin: 0 auto;
+
+    padding: 65px 25px;
+
+    text-align: center;
+}
+
+.content-section h2 {
+    font-family: var(--font-display);
+
+    font-size: clamp(1.8rem, 3vw, 2.6rem);
+
+    color: var(--navy);
+
+    margin-bottom: 18px;
+}
+
+.content-section > p {
+    max-width: 800px;
+
+    margin: 0 auto;
+
+    color: var(--muted);
+    font-size: 1.05rem;
+}
+
+
+/* =========================================
+   8. ROOM AND ATTRACTION CARDS
+========================================= */
+
+.service-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+
+    gap: 25px;
+
+    margin-top: 35px;
+}
+
+.service-card {
+    background-color: var(--white);
+
+    border-radius: 14px;
+    overflow: hidden;
+
+    padding: 0 0 25px;
+
+    box-shadow: 0 5px 20px rgba(11, 42, 74, 0.10);
+
+    transition: transform 0.3s ease,
+                box-shadow 0.3s ease;
+}
+
+.service-card:hover {
+    transform: translateY(-6px);
+
+    box-shadow: 0 10px 28px rgba(11, 42, 74, 0.18);
+}
+
+.service-card img {
+    display: block;
+
+    width: 100%;
+    height: 230px;
+
+    object-fit: cover;
+
+    margin: 0 0 20px;
+    padding: 0;
+}
+
+.service-card h3 {
+    color: var(--navy);
+
+    font-size: 1.25rem;
+
+    margin: 0 18px 12px;
+}
+
+.service-card p {
+    color: var(--muted);
+
+    padding: 0 20px;
+
+    font-size: 0.95rem;
+    line-height: 1.7;
+}
+
+
+/* =========================================
+   9. SECTION ACTION BUTTONS
+========================================= */
+
+.section-action {
+    margin-top: 35px;
+    text-align: center;
+}
+
+
+/* =========================================
+   10. FEATURES SECTION
+========================================= */
+
+.feature-list {
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+
+    gap: 18px;
+
+    list-style: none;
+
+    margin-top: 30px;
+}
+
+.feature-list li {
+    background-color: var(--white);
+
+    padding: 25px 18px;
+
+    border-radius: 12px;
+
+    color: var(--navy);
+    font-weight: 600;
+
+    box-shadow: 0 4px 14px rgba(11, 42, 74, 0.08);
+
+    border-top: 4px solid var(--rope);
+}
+
+
+/* =========================================
+   11. RESERVATION SECTION
+========================================= */
+
+.reservation-section {
+    background-color: var(--navy);
+
+    color: var(--white);
+
+    border-radius: 15px;
+
+    margin: 30px auto 50px;
+
+    padding: 55px 30px;
+
+    max-width: 1150px;
+
+    box-shadow: 0 8px 25px rgba(11, 42, 74, 0.15);
+}
+
+.reservation-section h2 {
+    color: var(--white);
+}
+
+.reservation-section > p {
+    color: #e8f2f8;
+}
+
+.reservation-section .btn-primary {
+    margin-top: 10px;
+}
+
+
+/* =========================================
+   12. FOOTER
+========================================= */
+
+.footer {
+    background-color: var(--navy);
+
+    color: var(--white);
+
+    text-align: center;
+
+    padding: 30px 20px;
+
+    font-size: 0.9rem;
+}
+
+
+/* =========================================
+   13. LOGIN AND REGISTRATION
+========================================= */
+
+.login-page {
+    min-height: 100vh;
+
+    background:
+        linear-gradient(
+            rgba(0, 0, 0, 0.45),
+            rgba(0, 0, 0, 0.45)
+        ),
+        url("../images/main-image.jpg");
+
+    background-size: cover;
+    background-position: center;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 30px 15px;
+}
+
+.login-container {
+    width: 100%;
+
+    display: flex;
+    justify-content: center;
+}
+
+.glass-card {
+    width: 450px;
+    max-width: 100%;
+
+    padding: 40px;
+
+    background-color: var(--navy);
+
+    border-radius: 20px;
+
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+
+    color: var(--white);
+}
+
+.glass-card a {
+    color: var(--rope);
+}
+
+
+/* =========================================
+   14. FORMS
+========================================= */
+
+.form-group {
+    margin-bottom: 12px;
+}
+
+.form-group label {
+    display: block;
+
+    margin-bottom: 6px;
+
+    font-weight: 600;
+}
+
+.form-group input {
+    width: 100%;
+
+    padding: 12px;
+
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+}
+
+.requirements ul {
+    padding: 18px;
+}
+
+.exit-register ul {
+    list-style: none;
+    color: var(--white);
+}
+
+.exit-register li {
+    padding-top: 8px;
+}
+
+
+/* =========================================
+   15. MESSAGES
+========================================= */
+
+.error-message {
+    background-color: #fee2e2;
+    color: #991b1b;
+
+    padding: 12px;
+
+    border-radius: 8px;
+
+    margin-bottom: 15px;
+}
+
+.success-message {
+    background-color: #d1fae5;
+    color: #065f46;
+
+    padding: 12px;
+
+    border-radius: 8px;
+
+    margin-bottom: 15px;
+}
+
+
+/* =========================================
+   16. RETURN HOME BUTTON
+========================================= */
+
+.page-navigation {
+    margin: 20px;
+    text-align: left;
+}
+
+.btn-home {
+    display: inline-block;
+
+    background-color: var(--ocean);
+    color: var(--white);
+
+    padding: 12px 20px;
+
+    border-radius: 8px;
+
+    font-weight: 700;
+
+    transition: background-color 0.3s ease;
+}
+
+.btn-home:hover {
+    background-color: var(--navy);
+    color: var(--white);
+}
+
+
+/* =========================================
+   17. TABLET RESPONSIVENESS
+========================================= */
+
+@media (max-width: 992px) {
+
+    .navbar {
+        flex-direction: column;
+        gap: 15px;
+        padding: 15px 20px;
+    }
+
+    .nav-links {
+        justify-content: center;
+    }
+
+    .service-grid {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+
+    .feature-list {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+
+    .hero-section {
+        min-height: 550px;
+    }
+
+}
+
+
+/* =========================================
+   18. MOBILE RESPONSIVENESS
+========================================= */
+
+@media (max-width: 600px) {
+
+    .navbar {
+        padding: 15px;
+    }
+
+    .logo h2 {
+        font-size: 1.1rem;
+    }
+
+    .logo img {
+        width: 55px;
+        height: 55px;
+    }
+
+    .nav-links {
+        gap: 4px;
+    }
+
+    .navbar nav a {
+        padding: 8px;
+        font-size: 0.85rem;
+    }
+
+    .hero-section {
+        min-height: 500px;
+        padding: 70px 20px;
+    }
+
+    .hero-content h1 {
+        font-size: 2.3rem;
+    }
+
+    .hero-content p {
+        font-size: 1rem;
+    }
+
+    .hero-buttons {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .hero-buttons a {
+        width: min(100%, 280px);
+    }
+
+    .content-section {
+        padding: 45px 18px;
+    }
+
+    .service-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .service-card img {
+        height: 220px;
+    }
+
+    .feature-list {
+        grid-template-columns: 1fr;
+    }
+
+    .reservation-section {
+        margin: 20px 15px 35px;
+        padding: 40px 20px;
+    }
+
+    .glass-card {
+        width: 100%;
+        padding: 25px;
+    }
+
+    .dropdown-content {
+        right: 0;
+        min-width: 190px;
+    }
+
+}

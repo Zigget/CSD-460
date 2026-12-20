@@ -1,0 +1,709 @@
+/* =========================================
+   MOFFAT BAY LODGE
+   ROOMS & SUITES PAGE
+   UPDATED DESIGN AND HEADING FIX
+========================================= */
+
+/* =========================================
+   1. COLOR VARIABLES
+========================================= */
+
+:root {
+    --navy: #0b2a4a;
+    --ocean: #14558a;
+    --harbor: #3a86b8;
+    --gold: #c9a86a;
+    --light-gold: #e2bb78;
+    --foam: #e8f2f8;
+    --white: #ffffff;
+    --ink: #12263a;
+    --muted: #52677a;
+}
+
+/* =========================================
+   2. GLOBAL PAGE STYLING
+========================================= */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+
+    background: linear-gradient(
+        180deg,
+        #e8f2f8 0%,
+        #f8fbfd 100%
+    );
+
+    color: var(--ink);
+    line-height: 1.7;
+}
+
+/* =========================================
+   3. NAVIGATION BAR FIX
+========================================= */
+
+/*
+   Keep navigation in normal document flow.
+   This prevents it from covering the hero.
+*/
+
+html body header.navbar {
+    position: relative !important;
+
+    top: auto !important;
+    left: auto !important;
+    right: auto !important;
+
+    width: 100%;
+    height: auto;
+
+    margin: 0;
+    transform: none !important;
+
+    z-index: 1000;
+
+    background-color: var(--navy);
+
+    box-shadow:
+        0 4px 15px rgba(0, 0, 0, 0.15);
+}
+
+/* =========================================
+   4. ROOMS HERO SECTION
+========================================= */
+
+html body .rooms-hero {
+    position: relative !important;
+
+    width: 100%;
+    min-height: 480px;
+    height: auto;
+
+    margin: 0 !important;
+
+    padding: 110px 25px 85px !important;
+
+    background:
+        linear-gradient(
+            rgba(11, 42, 74, 0.78),
+            rgba(20, 85, 138, 0.65)
+        ),
+        url("images/KingRoom.jpg");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    display: flex !important;
+    flex-direction: column;
+
+    justify-content: center;
+    align-items: center;
+
+    text-align: center;
+
+    color: var(--white);
+
+    overflow: visible !important;
+}
+
+/* =========================================
+   5. ROOMS & SUITES HEADING FIX
+========================================= */
+
+html body .rooms-hero h1 {
+    display: block !important;
+
+    position: relative !important;
+
+    width: 100%;
+    max-width: 900px;
+
+    height: auto !important;
+
+    margin: 0 0 25px !important;
+    padding: 12px 0 !important;
+
+    font-family: Georgia, "Times New Roman", serif;
+
+    font-size: clamp(2.2rem, 5vw, 3.8rem);
+
+    font-weight: 700;
+
+    line-height: 1.4 !important;
+
+    text-align: center;
+
+    color: #ffffff !important;
+
+    overflow: visible !important;
+
+    z-index: 2;
+
+    text-shadow:
+        0 3px 12px rgba(0, 0, 0, 0.45);
+}
+
+/* =========================================
+   6. HERO DESCRIPTION
+========================================= */
+
+html body .rooms-hero p {
+    position: relative;
+
+    max-width: 750px;
+
+    margin: 0 auto 28px;
+
+    font-size: 1.2rem;
+    line-height: 1.8;
+
+    color: #f1f7fb;
+
+    text-align: center;
+
+    z-index: 2;
+}
+
+/* =========================================
+   7. SEARCH AVAILABLE ROOMS BUTTON
+========================================= */
+
+.rooms-hero .btn-primary {
+    display: inline-block;
+
+    position: relative;
+
+    background-color: var(--gold);
+    color: var(--navy);
+
+    padding: 15px 30px;
+
+    border-radius: 8px;
+
+    font-size: 1rem;
+    font-weight: 700;
+
+    text-align: center;
+    text-decoration: none;
+
+    margin-top: 10px;
+
+    z-index: 2;
+
+    transition:
+        background-color 0.3s ease,
+        transform 0.3s ease;
+}
+
+.rooms-hero .btn-primary:hover {
+    background-color: var(--light-gold);
+    color: var(--navy);
+
+    transform: translateY(-3px);
+}
+
+/* =========================================
+   8. MAIN ROOMS CONTAINER
+========================================= */
+
+.rooms-container {
+    width: 92%;
+    max-width: 1250px;
+
+    margin: 60px auto;
+
+    padding: 0 10px;
+}
+
+/* =========================================
+   9. SECTION HEADING
+========================================= */
+
+.rooms-heading {
+    text-align: center;
+
+    margin-bottom: 45px;
+}
+
+.rooms-heading h2 {
+    font-family: Georgia, "Times New Roman", serif;
+
+    font-size: clamp(2rem, 4vw, 2.7rem);
+
+    color: var(--navy);
+
+    margin: 0 0 15px;
+}
+
+.rooms-heading p {
+    max-width: 750px;
+
+    margin: 0 auto;
+
+    color: var(--muted);
+
+    font-size: 1.1rem;
+    line-height: 1.8;
+}
+
+/* =========================================
+   10. ROOM CARD LAYOUT
+========================================= */
+
+.room-card {
+    display: grid;
+
+    grid-template-columns: 42% 58%;
+
+    background-color: var(--white);
+
+    border-radius: 18px;
+    overflow: hidden;
+
+    margin-bottom: 35px;
+
+    border: 1px solid #e2e8f0;
+
+    box-shadow:
+        0 8px 28px rgba(11, 42, 74, 0.12);
+
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.room-card:hover {
+    transform: translateY(-5px);
+
+    box-shadow:
+        0 15px 35px rgba(11, 42, 74, 0.18);
+}
+
+/* =========================================
+   11. ROOM IMAGES
+========================================= */
+
+.room-image {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    min-height: 390px;
+
+    object-fit: cover;
+    object-position: center;
+
+    transition: transform 0.4s ease;
+}
+
+.room-card:hover .room-image {
+    transform: scale(1.025);
+}
+
+/* =========================================
+   12. ROOM INFORMATION
+========================================= */
+
+.room-details {
+    padding: 35px 40px;
+
+    min-width: 0;
+}
+
+.room-title {
+    font-family: Georgia, "Times New Roman", serif;
+
+    font-size: 2rem;
+
+    color: var(--navy);
+
+    margin: 0 0 15px;
+}
+
+.room-description {
+    color: var(--muted);
+
+    font-size: 1rem;
+    line-height: 1.8;
+
+    margin-bottom: 20px;
+}
+
+/* =========================================
+   13. ROOM FEATURES
+========================================= */
+
+.room-features {
+    list-style: none;
+
+    padding: 0;
+    margin: 25px 0;
+}
+
+.room-features li {
+    padding: 8px 0;
+
+    color: #334155;
+
+    border-bottom: 1px solid #edf2f7;
+
+    line-height: 1.6;
+}
+
+.room-features li:last-child {
+    border-bottom: none;
+}
+
+.room-features strong {
+    color: var(--navy);
+}
+
+/* =========================================
+   14. ROOM PRICE
+========================================= */
+
+.room-price {
+    display: inline-flex;
+
+    align-items: baseline;
+    flex-wrap: wrap;
+
+    gap: 10px;
+
+    padding: 15px 20px;
+
+    background-color: #fff8eb;
+
+    border-left: 5px solid var(--gold);
+
+    border-radius: 8px;
+
+    font-size: 2rem;
+    font-weight: 800;
+
+    color: var(--navy);
+
+    margin: 20px 0;
+}
+
+.room-price small {
+    font-size: 1rem;
+    font-weight: 500;
+
+    color: var(--muted);
+}
+
+/* =========================================
+   15. ROOM ACTION BUTTONS
+========================================= */
+
+.room-buttons {
+    display: flex;
+    flex-wrap: wrap;
+
+    gap: 15px;
+
+    margin-top: 20px;
+}
+
+.room-button {
+    display: inline-block;
+
+    padding: 14px 24px;
+
+    border-radius: 8px;
+
+    font-size: 0.95rem;
+    font-weight: 700;
+
+    text-align: center;
+    text-decoration: none;
+
+    transition:
+        background-color 0.3s ease,
+        transform 0.3s ease;
+}
+
+/* View Details */
+
+.room-button-details {
+    background-color: var(--ocean);
+    color: var(--white);
+}
+
+.room-button-details:hover {
+    background-color: var(--navy);
+    color: var(--white);
+
+    transform: translateY(-2px);
+}
+
+/* Reserve Now */
+
+.room-button-book {
+    background-color: var(--gold);
+    color: var(--navy);
+}
+
+.room-button-book:hover {
+    background-color: var(--light-gold);
+    color: var(--navy);
+
+    transform: translateY(-2px);
+}
+
+/* =========================================
+   16. NO ROOMS AVAILABLE MESSAGE
+========================================= */
+
+.rooms-message {
+    max-width: 750px;
+
+    margin: 40px auto;
+
+    background-color: var(--white);
+
+    text-align: center;
+
+    padding: 55px 35px;
+
+    border-radius: 18px;
+
+    box-shadow:
+        0 8px 28px rgba(11, 42, 74, 0.12);
+}
+
+.rooms-message h3 {
+    font-family: Georgia, "Times New Roman", serif;
+
+    color: var(--navy);
+
+    font-size: 2rem;
+
+    margin-bottom: 15px;
+}
+
+.rooms-message p {
+    color: var(--muted);
+
+    line-height: 1.8;
+
+    margin-bottom: 25px;
+}
+
+.rooms-message .btn-primary {
+    display: inline-block;
+
+    padding: 13px 25px;
+
+    background-color: var(--gold);
+    color: var(--navy);
+
+    border-radius: 8px;
+
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.rooms-message .btn-primary:hover {
+    background-color: var(--light-gold);
+}
+
+/* =========================================
+   17. FOOTER
+========================================= */
+
+.rooms-footer {
+    background-color: var(--navy);
+
+    color: var(--white);
+
+    text-align: center;
+
+    padding: 35px 20px;
+}
+
+.rooms-footer p {
+    margin: 8px 0;
+}
+
+.rooms-footer a {
+    color: var(--light-gold);
+    text-decoration: none;
+}
+
+.rooms-footer a:hover {
+    text-decoration: underline;
+}
+
+/* =========================================
+   18. ACCESSIBILITY
+========================================= */
+
+.room-button:focus-visible,
+.rooms-hero .btn-primary:focus-visible,
+.rooms-message .btn-primary:focus-visible {
+    outline: 3px solid var(--gold);
+    outline-offset: 3px;
+}
+
+/* =========================================
+   19. TABLET RESPONSIVENESS
+========================================= */
+
+@media (max-width: 900px) {
+
+    .rooms-hero {
+        min-height: 400px;
+
+        padding: 90px 25px 70px !important;
+    }
+
+    .room-card {
+        grid-template-columns: 1fr;
+    }
+
+    .room-image {
+        height: 300px;
+        min-height: 0;
+    }
+
+    .room-details {
+        padding: 30px;
+    }
+
+    .rooms-container {
+        margin: 45px auto;
+    }
+}
+
+/* =========================================
+   20. MOBILE RESPONSIVENESS
+========================================= */
+
+@media (max-width: 600px) {
+
+    html body header.navbar {
+        position: relative !important;
+        top: auto !important;
+    }
+
+    html body .rooms-hero {
+        min-height: 380px;
+
+        padding: 85px 20px 65px !important;
+
+        background-position: center;
+    }
+
+    html body .rooms-hero h1 {
+        font-size: 2.2rem;
+
+        line-height: 1.4 !important;
+
+        margin-bottom: 15px !important;
+    }
+
+    .rooms-hero p {
+        font-size: 1rem;
+        line-height: 1.7;
+    }
+
+    .rooms-hero .btn-primary {
+        width: 100%;
+        max-width: 280px;
+
+        padding: 14px 20px;
+    }
+
+    .rooms-container {
+        width: 95%;
+
+        margin: 35px auto;
+        padding: 0;
+    }
+
+    .rooms-heading {
+        margin-bottom: 30px;
+    }
+
+    .rooms-heading h2 {
+        font-size: 2rem;
+    }
+
+    .rooms-heading p {
+        font-size: 1rem;
+    }
+
+    .room-card {
+        grid-template-columns: 1fr;
+
+        margin-bottom: 25px;
+    }
+
+    .room-image {
+        height: 230px;
+        min-height: 0;
+    }
+
+    .room-details {
+        padding: 22px;
+    }
+
+    .room-title {
+        font-size: 1.6rem;
+    }
+
+    .room-price {
+        font-size: 1.5rem;
+
+        padding: 12px 15px;
+    }
+
+    .room-buttons {
+        flex-direction: column;
+
+        gap: 12px;
+    }
+
+    .room-button {
+        width: 100%;
+    }
+
+    .rooms-message {
+        padding: 35px 20px;
+    }
+
+    .rooms-message h3 {
+        font-size: 1.6rem;
+    }
+}
+
+/* =========================================
+   21. REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    .room-card,
+    .room-image,
+    .room-button,
+    .rooms-hero .btn-primary {
+        transition: none;
+    }
+}

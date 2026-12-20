@@ -1,0 +1,64 @@
+/* Look Up Reservation Page */
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f7f8;
+    text-align: center;
+    margin: 0;
+}
+
+h1 {
+    background-color: #164e63;
+    color: white;
+    padding: 25px;
+    margin: 0;
+}
+
+h2 {
+    color: #164e63;
+    margin-top: 30px;
+}
+
+form {
+    background-color: white;
+    max-width: 400px;
+    margin: 25px auto;
+    padding: 25px;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px #cccccc;
+}
+
+label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+input {
+    width: 90%;
+    padding: 10px;
+    border: 1px solid #cccccc;
+    border-radius: 5px;
+}
+
+button {
+    background-color: #164e63;
+    color: white;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #123b4a;
+}
+
+.error {
+    color: red;
+}
+
+a {
+    color: #164e63;
+    font-weight: bold;
+}
